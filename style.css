@@ -1,0 +1,154 @@
+/* ================================================== */
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Remove espaço branco da página */
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ================================================== */
+/* ÁREA DO JOGO */
+.jogo {
+    width: 100vw;
+    height: 100vh;
+   
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+
+    background-image: url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4c9UB-88ZCCHcO5hjjjFPLEaJzJpXu_UWSizzUesxkfvfUxqL_pa0-U-BN9lYVmfMJSB_VGLfygVLfuQgiaryHor-KeGk9-uFjW1wY5T1Mt-xRNKjeYyK51__ahHv3lZ4kWu2NunM4zg-/s1600/bg02.png");
+    background-size: cover;
+    background-position: bottom;
+    background-repeat: repeat-x;
+}
+/* ================================================== */
+/* OBSTÁCULO - Cano */
+.cano {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    animation: mexerCano 1.5s infinite linear;
+}
+
+/* ================================================== */
+/* PERSONAGEM - Mario (Cebolinha) */
+.mario {
+    width: 130px;
+    position: absolute;
+    bottom: 0;
+}
+
+/* Classe para pular */
+.pular {
+    animation: pularMario 500ms ease-out;
+}
+
+/* ================================================== */
+/* PERSONAGEM - Cascão */
+.cascao {
+    position: absolute;
+    bottom: 0;
+    width: 120px;
+    left: 80px;
+}
+
+/* ================================================== */
+/* NUVEM */
+.nuvem {
+    width: 300px; /* corrigido */
+    position: fixed;
+    animation: mexerNuvem 40s infinite linear;
+}
+
+/* ================================================== */
+/* TELA DE GAME OVER */
+.fim {
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 40px;
+    z-index: 999;
+}
+
+.fim h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+/* ================================================== */
+/* BOTÃO DE REINICIAR */
+.reiniciar {
+    height: 60px;
+    width: 300px;
+    border-radius: 10px;
+    border: none;
+    font-size: 20px;
+    background-color: #ff0000;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.reiniciar:hover {
+    background-color: #cc0000;
+}
+
+/* ================================================== */
+/* ANIMAÇÕES */
+@keyframes mexerCano {
+    from { right: -60px; }
+    to { right: 100%; }
+}
+
+@keyframes pularMario {
+    0% { bottom: 0; }
+    50% { bottom: 200px; }
+    100% { bottom: 0; }
+}
+
+@keyframes mexerNuvem {
+    from { right: -500px; }
+    to { right: 100%; }
+}
+
+/* ================================================== */
+/* CELULAR */
+@media (max-width: 620px) {
+    .mario { width: 100px; }
+    .cascao { width: 90px; }
+    .cano { width: 45px; animation: mexerCano 1.2s infinite linear; }
+}
+/* CONTADOR DE PULOS */
+
+.contador{
+
+position:absolute;
+top:20px;
+left:20px;
+
+font-size:35px;
+font-family:Arial;
+font-weight:bold;
+
+color:white;
+text-shadow:3px 3px 5px black;
+
+z-index:10;
+
+}
